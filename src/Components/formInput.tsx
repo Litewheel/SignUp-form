@@ -19,6 +19,11 @@ export default function Input({
   placeholder,
   onChange,
 }: InputProps) {
+   const isEmailValid = (email: string) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
+      email
+    )
+   }
   const inputId = `field-${name}`;
 
   return (
@@ -42,6 +47,20 @@ export default function Input({
       {error && (
         <p id={`${inputId}-error`} className="text-sm text-red-500">
           {error}
+        </p>
+      )}
+        {/* Live Email Validation */}
+      {type === "email" && value && !error && (
+        <p
+          className={`text-sm ${
+            isEmailValid(value)
+              ? "text-green-600"
+              : "text-red-600"
+          }`}
+        >
+          {isEmailValid(value)
+            ? "✓ Valid Email"
+            : "✗ Invalid Email"}
         </p>
       )}
     </div>
